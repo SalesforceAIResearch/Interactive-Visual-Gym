@@ -12,6 +12,12 @@
   <a href="https://interactive-visual-gym.salesforceairesearch.com/#leaderboard-section"><img src="https://img.shields.io/badge/IVG--Bench_Leaderboard-0176D3?style=for-the-badge" alt="IVG-Bench leaderboard"></a>
 </p>
 <p align="center">
+  <a href="https://arxiv.org/abs/2611.08286"><img src="https://img.shields.io/badge/arXiv-2611.08286-b31b1b?style=for-the-badge" alt="arXiv: 2611.08286"></a>
+  <a href="https://interactive-visual-gym.salesforceairesearch.com/"><img src="https://img.shields.io/badge/ICLR-2027-4B44CE?style=for-the-badge" alt="ICLR 2027"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/SalesforceAIResearch/Interactive-Visual-Gym/stargazers"><img src="https://img.shields.io/github/stars/SalesforceAIResearch/Interactive-Visual-Gym?style=for-the-badge" alt="GitHub stars"></a>
+</p>
+<p align="center">
   <a href="#get-started">Get started</a> &nbsp; / &nbsp;
   <a href="docs/evaluating_assistants.md">Evaluate your model</a> &nbsp; / &nbsp;
   <a href="#submit-via-pull-request">Submit via pull request</a> &nbsp; / &nbsp;
@@ -47,12 +53,35 @@
 
 ## Get started
 
-Clone the repository, then follow the quickstart for your environment. Install from the checkout: each engine uses assets and benchmark definitions alongside its Python packages.
+Install from the checkout: each engine uses assets and benchmark definitions alongside its Python packages, and each engine installs independently.
 
-```bash
-git clone https://github.com/SalesforceAIResearch/Interactive-Visual-Gym.git
-cd Interactive-Visual-Gym
-```
+**Quickstart — three steps** (CookSim shown; the other engines follow the same shape):
+
+1. **Clone the repository.**
+
+   ```bash
+   git clone https://github.com/SalesforceAIResearch/Interactive-Visual-Gym.git
+   cd Interactive-Visual-Gym
+   ```
+
+2. **Install one environment and set your API key.** The simulated user is a Gemini model, so `GEMINI_API_KEY` is always required.
+
+   ```bash
+   cd cooksim
+   conda env create -f environment.yml && conda activate cooksim
+   playwright install chromium
+   export GEMINI_API_KEY=<your key>
+   ```
+
+3. **Run one episode.** Start the renderer in its own terminal, then run a case in another:
+
+   ```bash
+   cooksim-server --port 17773
+   cooksim-episode --latency 2 --case b3_easy_nops_medium_map_2 --persona baseline \
+       --assistant gemini:gemini-3.8-flash --out runs/demo
+   ```
+
+   Then score the record the episode writes and run the full benchmark — the per-environment guides below cover both.
 
 | Environment | Install and run one episode | Evaluate your model | Create cases |
 |---|---|---|---|
